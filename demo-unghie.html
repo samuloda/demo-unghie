@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il Tuo Studio, sito di esempio per nail studio e centri estetici</title>
+<meta name="description" content="Sito di esempio per un nail studio: trattamenti, composizione del set di unghie, prenotazione online, recensioni Google, orari e mappa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1236;--ink2:#3b1c4b;--wash:#f7f2fb;--lil:#e8ddf4;--cher:#d3204a;--mut:#6b5a7d;--mutd:#cdb9de;--line:#d9cbe8;--ld:rgba(255,255,255,.2);--d:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--b:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:4.5rem;overflow-x:hidden;overscroll-behavior-x:none}
+body{position:relative;width:100%;margin:0;background:var(--ink);color:var(--wash);font:400 1.05rem/1.6 var(--b);overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+main,footer{max-width:100%;overflow-x:clip}
+a{color:inherit}
+h2,h3,p,ul{margin-top:0}
+
+/* navigazione */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:calc(.7rem + env(safe-area-inset-top,0px)) clamp(1rem,4vw,3rem) .7rem;transition:transform .4s,background .4s}
+.top.up{transform:translateY(-100%)}
+.top.bg{background:rgba(43,18,54,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:.8rem;color:var(--wash);text-decoration:none}
+.logo svg{display:block;height:42px;width:auto;overflow:visible}
+.tag{display:none;color:var(--mutd);font:500 .85rem/1.25 var(--b)}
+.links{display:none}
+@media (min-width:640px){.tag{display:block}}
+@media (min-width:960px){.links{display:flex;gap:1.7rem}.links a{font:600 .98rem var(--b);text-decoration:none;opacity:.85;transition:opacity .2s}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}}
+
+/* bottoni */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 1.6rem;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:700 1rem var(--b);text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover,.btn:focus-visible{background:var(--wash);border-color:var(--wash);color:var(--ink)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-main{background:var(--cher);border-color:var(--cher);color:#fff}
+.btn-main:hover,.btn-main:focus-visible{background:#fff;border-color:#fff;color:var(--cher)}
+.lt .btn:hover,.lt .btn:focus-visible,.lil .btn:hover,.lil .btn:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--wash)}
+.lt .btn-main:hover,.lt .btn-main:focus-visible,.lil .btn-main:hover,.lil .btn-main:focus-visible{background:var(--ink);border-color:var(--ink);color:#fff}
+.lt .btn:focus-visible,.lil .btn:focus-visible{outline-color:var(--ink)}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* unghie */
+.nl{display:block;width:clamp(48px,15vw,104px);height:auto;flex:none;overflow:visible;transform-origin:50% 100%;transform:translateY(var(--y)) rotate(var(--r)) scale(var(--s))}
+.nl .bare{fill:#f0dcd5}
+.nl .ol{fill:none;stroke:rgba(43,18,54,.2);stroke-width:1.2}
+.nl .pt{transition:fill .35s}
+.nl .mr{opacity:0;transition:opacity .3s}
+.nl .mt{fill:#f7f2fb;opacity:0;transition:opacity .3s}
+.nl .gl{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.6;transition:opacity .3s}
+.fn-opaco .gl{opacity:0}
+.fn-opaco .mt{opacity:.16}
+.fn-specchio .mr{opacity:.6}
+.fn-specchio .gl{opacity:.85}
+.paint .pt{transform:translateY(100%);animation:paint .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.6s + var(--i)*.16s)}
+@keyframes paint{to{transform:translateY(0)}}
+
+/* hero */
+.hero{position:relative;display:grid;align-content:end;gap:2.6rem;min-height:100svh;padding:7rem clamp(1.25rem,5vw,4rem) 6.5rem;background:var(--ink);overflow:hidden}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;padding-bottom:clamp(2rem,6vh,4rem)}}
+.fan{display:flex;justify-content:center;align-items:flex-end;gap:clamp(.1rem,1vw,.7rem);padding:0 0 1.2rem}
+@media (min-width:900px){.fan .nl{width:clamp(70px,8vw,120px)}}
+h1{display:flex;flex-wrap:wrap;gap:0 .24em;margin:0;font:800 clamp(2.9rem,10vw,7.4rem)/.95 var(--d);letter-spacing:-.03em}
+h1 .w{display:block;clip-path:inset(0 -60vw 0 0);padding-bottom:.14em}
+h1 b{display:block;font-weight:inherit;transform:translateY(120%);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.3s + var(--i)*.1s)}
+@keyframes rise{to{transform:none}}
+.fu{opacity:0;animation:fu .7s ease forwards;animation-delay:calc(1s + var(--d,0s))}
+@keyframes fu{to{opacity:1}}
+.ban{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 1.3rem;padding:.55rem 1.1rem;border-radius:999px;background:var(--wash);color:var(--ink);font:600 .95rem/1.25 var(--b);text-decoration:none}
+.ban::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--cher)}
+.ban b{text-decoration:underline;text-underline-offset:3px}
+.sub{margin:1.2rem 0 0;font:600 clamp(1.15rem,2.6vw,1.5rem)/1.2 var(--d);color:var(--mutd)}
+.lead{max-width:33rem;margin:.8rem 0}
+.status{margin:0 0 .4rem;font-weight:700}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:0 0 1.5rem;color:var(--mutd);font-size:.95rem}
+.stars{position:relative;display:inline-block;color:rgba(255,255,255,.28);font-size:1.4rem;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.stars i{position:absolute;left:0;top:0;width:0;overflow:hidden;white-space:nowrap;color:#fff;font-style:normal;transition:width 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.stars.on i{width:96%}
+.lil .stars,.lt .stars{color:rgba(43,18,54,.22)}
+.lil .stars i,.lt .stars i{color:var(--cher)}
+
+/* fasce */
+.band>.wrap{max-width:80rem;margin:0 auto;padding:clamp(3.5rem,9vw,7rem) clamp(1.25rem,5vw,4rem)}
+.lt{background:var(--wash);color:var(--ink)}
+.lil{background:var(--lil);color:var(--ink)}
+.dk{background:var(--ink);color:var(--wash)}
+h2{margin:0 0 2rem;font:800 clamp(2.3rem,7vw,4.6rem)/1 var(--d);letter-spacing:-.025em}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem 4rem}
+@media (min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.two>h2{position:sticky;top:6rem;align-self:start}}
+.note{margin:0;color:var(--mut);font-size:.95rem}
+.dk .note{color:var(--mutd)}
+
+/* trattamenti */
+.svc{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.svc li{display:grid;gap:.2rem 2rem;padding:1.3rem 0;border-bottom:1px solid var(--line);transition:background .3s,color .3s,padding .3s}
+@media (min-width:760px){.svc li{grid-template-columns:1fr 1.1fr auto;align-items:center}}
+.svc li:hover{padding-inline:1.1rem;background:var(--ink);color:var(--wash)}
+.svc h3{margin:0;font:800 clamp(1.5rem,3.4vw,2.2rem)/1.1 var(--d);letter-spacing:-.02em}
+.svc p{margin:0;color:var(--mut);transition:color .3s}
+.svc li:hover p{color:var(--mutd)}
+.svc .pr{color:var(--mut);font-size:.95rem;white-space:nowrap}
+.svc li:hover .pr{color:var(--mutd)}
+
+/* composizione set */
+.build{display:grid;gap:2rem;align-items:center}
+@media (min-width:900px){.build{grid-template-columns:1.1fr 1fr}}
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(.3rem,1.4vw,1rem);padding:2.4rem 1rem 1.6rem;border:2px solid var(--ink);border-radius:28px;background:var(--wash)}
+.stage .nl{width:clamp(44px,12vw,100px)}
+.ctl{margin:0 0 1.3rem}
+.ctl p{margin:0 0 .55rem;font:700 1.1rem/1.2 var(--b)}
+.row{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{min-height:46px;padding:0 1.15rem;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 1rem var(--b);cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{background:rgba(43,18,54,.1)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--wash)}
+.sw{width:48px;height:48px;padding:0;border:3px solid transparent;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75);cursor:pointer;transition:transform .2s,border-color .2s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.sw:focus-visible,.chip:focus-visible,.days button:focus-visible,.slots button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pick{margin:1.2rem 0 1rem;font:700 1.2rem/1.3 var(--b)}
+
+/* prenotazione */
+.lab{margin:1.6rem 0 .6rem;font:700 1.15rem/1.2 var(--b)}
+.lab:first-of-type{margin-top:1.2rem}
+.days,.slots{display:flex;flex-wrap:wrap;gap:.5rem}
+.days button,.slots button{min-height:48px;padding:.4rem 1rem;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font:600 .98rem/1.2 var(--b);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.days button{display:grid;justify-items:center;min-width:4.6rem}
+.days small{font:500 .78rem var(--b);color:var(--mut)}
+.days b{font:800 1.6rem/1 var(--d)}
+.days button:hover,.slots button:hover:not(:disabled){border-color:var(--ink)}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--cher);border-color:var(--cher);color:#fff}
+.days button[aria-pressed=true] small{color:#fff}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:1.8rem;padding:1.2rem;border:2px solid var(--ink);border-radius:24px;background:#fff}
+.sum p{flex:1 1 16rem;margin:0;font-weight:600}
+
+/* foto */
+.frames{display:grid;gap:1rem}
+@media (min-width:760px){.frames{grid-template-columns:repeat(3,1fr)}}
+.fr{display:flex;align-items:flex-end;aspect-ratio:16/10;padding:1.1rem;border:2px solid var(--ld);border-radius:28px;background:var(--ink2);font-weight:600}
+.fr::before{content:"";width:1.1rem;height:1.1rem;margin:0 .7rem .25rem 0;flex:none;border-radius:50%;background:var(--c)}
+@media (min-width:760px){.fr{aspect-ratio:4/5}}
+.dots{display:flex;justify-content:center;gap:.8rem;padding:1.5rem 0;background:var(--wash)}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+
+/* recensioni */
+.cards{display:grid;gap:1rem;margin:2rem 0}
+@media (min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{padding:1.3rem;border-radius:24px;background:#fff}
+.card .stars{margin-bottom:1rem}
+.bar{display:block;height:10px;margin:.5rem 0;border-radius:99px;background:var(--lil)}
+.card p{margin:1rem 0 0;color:var(--mut);font-size:.95rem}
+
+/* orari e mappa */
+.board{margin:0 0 1rem;padding:1rem 0;border-radius:24px;background:var(--ink);color:var(--wash)}
+.board p{display:flex;justify-content:space-between;gap:1rem;margin:0;padding:.6rem 1.4rem;font-variant-numeric:tabular-nums}
+.board .today{background:var(--cher);color:#fff;font-weight:700}
+.map{position:relative;width:100%;aspect-ratio:16/10;min-height:300px;margin:1.5rem 0;overflow:hidden;border:2px solid var(--ink);border-radius:28px;background:linear-gradient(var(--line) 2px,transparent 2px) 0 0/64px 64px,linear-gradient(90deg,var(--line) 2px,transparent 2px) 0 0/64px 64px,var(--lil)}
+.map::before{content:"";position:absolute;left:-10%;right:-10%;top:58%;height:26px;background:#fff;border-block:2px solid var(--line);transform:rotate(-14deg)}
+.map .fc{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);place-content:center;justify-items:center;gap:1.6rem;padding:0 1rem;text-align:center}
+.pin{position:relative;width:46px;height:46px;border-radius:50% 50% 50% 0;background:var(--cher);transform:rotate(-45deg)}
+.pin::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--wash)}
+.pin::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border:2px solid var(--cher);border-radius:50%;animation:rip 2.2s ease-out infinite}
+@keyframes rip{from{transform:scale(.6);opacity:.9}to{transform:scale(3);opacity:0}}
+.map span{padding:.4rem .8rem;border-radius:99px;background:var(--wash);font-weight:600}
+address{font:800 1.8rem/1.15 var(--d);font-style:normal;letter-spacing:-.02em}
+
+/* chiusura */
+.hot{background:var(--cher);color:#fff}
+.hot .big{margin:0 0 1.5rem;font:800 clamp(2.6rem,10vw,7.5rem)/.95 var(--d);letter-spacing:-.03em}
+.hot .btn-main{background:var(--wash);border-color:var(--wash);color:var(--cher)}
+.hot .btn-main:hover,.hot .btn-main:focus-visible{background:var(--ink);border-color:var(--ink);color:#fff}
+.hot .btn:hover,.hot .btn:focus-visible{background:#fff;border-color:#fff;color:var(--cher)}
+footer{padding:2rem clamp(1.25rem,5vw,4rem) 6.5rem;color:var(--mutd);font-size:.95rem}
+footer p{max-width:72rem;margin:.3rem auto}
+footer strong{color:var(--wash)}
+
+/* barra mobile e avviso */
+.fix{display:none}
+@media (max-width:759px){.fix{display:flex;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom,0px));background:rgba(43,18,54,.96);border-top:1px solid var(--ld)}.fix .btn{flex:1}.fix .btn-main{flex:1.6}}
+#toast{position:fixed;left:50%;bottom:calc(5.4rem + env(safe-area-inset-bottom,0px));z-index:60;width:max-content;max-width:min(92vw,30rem);padding:.8rem 1.1rem;border-radius:18px;background:var(--wash);color:var(--ink);font:600 .98rem/1.35 var(--b);box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:760px){#toast{bottom:1.6rem}}
+
+@media (prefers-reduced-motion:reduce){h1 b,.fu{animation:none;transform:none;opacity:1}.paint .pt{animation:none;transform:none}.pin::after{animation:none}.stars i{transition:none}html{scroll-behavior:auto}}
+</style>
+<noscript><style>.fu{opacity:1;animation:none}h1 b{transform:none;animation:none}.paint .pt{transform:none;animation:none}.stars i{width:96%}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="mir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".35"/><stop offset=".72" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs></svg>
+
+<nav class="top">
+  <a class="logo" href="#" aria-label="Il Tuo Studio, torna in alto"><svg viewBox="0 0 132 44" aria-hidden="true"><path d="M3 22Q3 8 11 4Q19 8 19 22V32Q19 41 11 41Q3 41 3 32Z" fill="#d3204a"/><path d="M8 20V33" stroke="#fff" stroke-opacity=".7" stroke-width="2.6" stroke-linecap="round" fill="none"/><text x="28" y="19" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="13" fill="#cdb9de">IL TUO</text><text x="28" y="40" font-family="Bricolage Grotesque,Trebuchet MS,sans-serif" font-weight="800" font-size="25" fill="#f7f2fb">Studio</text></svg><span class="tag">Sito di esempio</span></a>
+  <div class="links"><a href="#trattamenti">Trattamenti</a><a href="#set">Il tuo set</a><a href="#prenota">Prenota</a><a href="#recensioni">Recensioni</a><a href="#orari">Orari</a><a href="#dove">Dove siamo</a></div>
+  <a class="btn btn-main" href="#prenota">Prenota</a>
+</nav>
+
+<header class="hero">
+  <div class="txt">
+    <a class="ban fu" href="#" data-demo="Qui si apre WhatsApp con un messaggio già scritto, pronto da inviare.">Prenota il tuo set da telefono. <b>Scrivici su WhatsApp</b></a>
+    <h1 aria-label="Unghie curate, senza fretta"><span class="w" aria-hidden="true"><b style="--i:0">Unghie</b></span><span class="w" aria-hidden="true"><b style="--i:1">curate,</b></span><span class="w" aria-hidden="true"><b style="--i:2">senza</b></span><span class="w" aria-hidden="true"><b style="--i:3">fretta</b></span></h1>
+    <p class="sub fu" style="--d:.05s">Nail studio e bellezza, Milano</p>
+    <p class="lead fu" style="--d:.12s">Scegli forma e colore, poi l’orario dal telefono. Ti aspettiamo con tutto pronto: niente chiamate e niente messaggi che si perdono.</p>
+    <p class="status fu" style="--d:.2s" id="status">Gli orari sono qui sotto.</p>
+    <p class="rate fu" style="--d:.26s"><span class="stars" aria-hidden="true">★★★★★<i>★★★★★</i></span><span>La tua valutazione su Google, qui</span></p>
+    <div class="cta fu" style="--d:.32s"><a class="btn btn-main" href="#prenota">Prenota online</a><a class="btn" href="#" data-demo="Qui parte la chiamata al tuo numero di telefono.">Chiama</a></div>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="band lt" id="trattamenti"><div class="wrap two">
+  <h2>Cosa facciamo</h2>
+  <div>
+    <ul class="svc">
+      <li><h3>Semipermanente</h3><p>Colore lucido che resiste alle giornate di tutti i giorni.</p><span class="pr">Qui il tuo prezzo</span></li>
+      <li><h3>Ricostruzione</h3><p>Forma e lunghezza che scegli tu, con gel o acrilico.</p><span class="pr">Qui il tuo prezzo</span></li>
+      <li><h3>Nail art</h3><p>Decorazioni piccole o grandi, dal french alla tua idea.</p><span class="pr">Qui il tuo prezzo</span></li>
+      <li><h3>Pedicure</h3><p>Cura dei piedi, con smalto normale o semipermanente.</p><span class="pr">Qui il tuo prezzo</span></li>
+      <li><h3>Ciglia e sopracciglia</h3><p>Un tocco in più, nella stessa seduta.</p><span class="pr">Qui il tuo prezzo</span></li>
+    </ul>
+    <p class="note" style="margin-top:1rem">Esempio: nel sito vero, accanto a ogni trattamento, c’è il tuo prezzo.</p>
+  </div>
+</div></section>
+
+<section class="band lil" id="set"><div class="wrap">
+  <h2>Componi il tuo set</h2>
+  <div class="build">
+    <div class="stage fn-lucido" id="stage" role="img" aria-label="Anteprima del set di unghie scelto"></div>
+    <div>
+      <div class="ctl"><p>Forma</p><div class="row" id="shapes" role="group" aria-label="Forma delle unghie"></div></div>
+      <div class="ctl"><p>Colore</p><div class="row" id="cols" role="group" aria-label="Colore dello smalto"></div></div>
+      <div class="ctl"><p>Finitura</p><div class="row" id="fins" role="group" aria-label="Finitura"></div></div>
+      <p class="pick" id="pick">Il tuo set: ovale, Ciliegia, lucido.</p>
+      <a class="btn btn-main" id="setgo" href="#" data-demo="Qui si apre WhatsApp con il messaggio già scritto.">Chiedi questo set</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band lt" id="prenota"><div class="wrap two">
+  <h2>Prenota online</h2>
+  <div id="bk">
+    <p class="note">Esempio: gli orari occupati sono finti. Nel sito vero qui compaiono i tuoi posti liberi, collegati al calendario Google dello studio.</p>
+    <p class="lab">Scegli il giorno</p><div class="days" id="days"></div>
+    <p class="lab">Scegli l’orario</p><div class="slots" id="slots"></div>
+    <p class="lab">Scegli il trattamento</p><div class="slots" id="svcs"></div>
+    <div class="sum"><p id="sum">Scegli giorno, orario e trattamento.</p><a class="btn btn-main" id="bkgo" href="#prenota" data-demo="Qui si apre WhatsApp con il messaggio già scritto." aria-disabled="true">Conferma su WhatsApp</a></div>
+  </div>
+</div></section>
+
+<section class="band dk" id="foto"><div class="wrap">
+  <h2>Il tuo studio, in foto</h2>
+  <div class="frames"><div class="fr" style="--c:#d3204a">Qui le foto del tuo studio</div><div class="fr" style="--c:#a68be0">Qui i tuoi set più belli</div><div class="fr" style="--c:#79cfb6">Qui il tuo lavoro in corso</div></div>
+</div></section>
+<div class="dots" aria-hidden="true"><i style="--c:#d3204a"></i><i style="--c:#e0b4a2"></i><i style="--c:#a68be0"></i><i style="--c:#79cfb6"></i><i style="--c:#f4a57f"></i><i style="--c:#3a2a66"></i></div>
+
+<section class="band lil" id="recensioni"><div class="wrap two">
+  <h2>Le recensioni delle tue clienti</h2>
+  <div>
+    <span class="stars" style="font-size:2.4rem" aria-hidden="true">★★★★★<i>★★★★★</i></span>
+    <p style="max-width:34rem;margin:1rem 0 0">Qui compare la valutazione della tua scheda Google, quella vera. Chi legge può aprire tutte le recensioni o scriverne una con un tocco.</p>
+    <div class="cards">
+      <div class="card"><span class="stars" aria-hidden="true">★★★★★<i>★★★★★</i></span><span class="bar" style="width:94%"></span><span class="bar" style="width:78%"></span><span class="bar" style="width:52%"></span><p>Qui la recensione di una tua cliente.</p></div>
+      <div class="card"><span class="stars" aria-hidden="true">★★★★★<i>★★★★★</i></span><span class="bar" style="width:88%"></span><span class="bar" style="width:96%"></span><span class="bar" style="width:40%"></span><p>Qui la recensione di una tua cliente.</p></div>
+      <div class="card"><span class="stars" aria-hidden="true">★★★★★<i>★★★★★</i></span><span class="bar" style="width:92%"></span><span class="bar" style="width:64%"></span><span class="bar" style="width:70%"></span><p>Qui la recensione di una tua cliente.</p></div>
+    </div>
+    <div class="cta"><a class="btn" href="#" data-demo="Qui si aprono le tue recensioni su Google.">Leggi le recensioni</a><a class="btn" href="#" data-demo="Qui si apre la pagina per scrivere una recensione sulla tua scheda Google.">Scrivi una recensione</a></div>
+  </div>
+</div></section>
+
+<section class="band lt" id="orari"><div class="wrap two">
+  <h2>Passa a trovarci</h2>
+  <div>
+    <div class="board" role="table" aria-label="Orari di apertura di esempio">
+      <p data-d="1"><span>Lunedì</span><span>9:30 – 19:30</span></p>
+      <p data-d="2"><span>Martedì</span><span>9:30 – 19:30</span></p>
+      <p data-d="3"><span>Mercoledì</span><span>9:30 – 19:30</span></p>
+      <p data-d="4"><span>Giovedì</span><span>9:30 – 19:30</span></p>
+      <p data-d="5"><span>Venerdì</span><span>9:30 – 19:30</span></p>
+      <p data-d="6"><span>Sabato</span><span>9:30 – 18:00</span></p>
+      <p data-d="0"><span>Domenica</span><span>Chiuso</span></p>
+    </div>
+    <p class="note">Orari di esempio. Nel sito vero ci sono i tuoi, con l’indicazione di aperto o chiuso in tempo reale.</p>
+  </div>
+</div></section>
+
+<section class="band lt" id="dove" style="border-top:1px solid var(--line)"><div class="wrap two">
+  <h2>Come arrivare</h2>
+  <div>
+    <address>Il tuo indirizzo<br>Milano</address>
+    <div class="map"><div class="fc"><div class="pin"></div><span>Qui la mappa con la posizione del tuo studio</span></div></div>
+    <div class="cta"><a class="btn btn-main" href="#" data-demo="Qui si apre Google Maps con le indicazioni fino al tuo studio.">Indicazioni stradali</a><a class="btn" href="#" data-demo="Qui si apre il tuo profilo Instagram.">Guarda su Instagram</a></div>
+  </div>
+</div></section>
+
+<section class="band hot"><div class="wrap">
+  <p class="big">Il tuo prossimo set<br>comincia da qui</p>
+  <div class="cta"><a class="btn btn-main" href="#" data-demo="Qui si apre WhatsApp con un messaggio già scritto, pronto da inviare.">Prenota su WhatsApp</a><a class="btn" href="#" data-demo="Qui parte la chiamata al tuo numero di telefono.">Chiama ora</a></div>
+</div></section>
+</main>
+
+<footer>
+  <p><strong>Questo è un sito di esempio.</strong> Nome, foto, prezzi, orari, recensioni e contatti sono segnaposto: nel tuo ci sono i tuoi.</p>
+  <p>Ti piace? Rispondi al messaggio su WhatsApp e ti preparo una bozza con i dati del tuo studio, senza impegno.</p>
+</footer>
+
+<div class="fix"><a class="btn" href="#" data-demo="Qui parte la chiamata al tuo numero di telefono.">Chiama</a><a class="btn btn-main" href="#prenota">Prenota online</a></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var d=document,$=function(s){return d.querySelector(s)},$$=function(s){return[].slice.call(d.querySelectorAll(s))};
+function p2(n){return("0"+n).slice(-2)}
+
+/* avviso del sito di esempio */
+var tm;
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){e.classList.remove("on")},4600)}
+d.addEventListener("click",function(ev){
+  var a=ev.target.closest&&ev.target.closest("[data-demo]");if(!a)return;
+  ev.preventDefault();
+  if(a.getAttribute("aria-disabled")==="true")return;
+  var m=a.getAttribute("data-msg");
+  toast(m?"Su WhatsApp si aprirebbe questo messaggio: «"+m+"»":a.getAttribute("data-demo"));
+});
+
+/* stelle che si riempiono quando compaiono */
+try{
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");so.unobserve(e.target)}})},{threshold:.4});
+  $$(".stars").forEach(function(e){so.observe(e)});
+}catch(e){$$(".stars").forEach(function(x){x.classList.add("on")})}
+
+/* barra in alto: sparisce scendendo, torna salendo */
+var top=$(".top"),ly=0,tk=0;
+function onS(){var y=window.pageYOffset;top.classList.toggle("up",y>ly&&y>240);top.classList.toggle("bg",y>60);ly=y}
+addEventListener("scroll",function(){if(!tk){tk=1;requestAnimationFrame(function(){onS();tk=0})}},{passive:true});onS();
+
+/* unghie */
+var SH={
+  quadrata:"M7 26Q7 20 13 20H47Q53 20 53 26V84Q53 96 41 96H19Q7 96 7 84Z",
+  ovale:"M7 50C7 24 19 8 30 8S53 24 53 50V84Q53 96 41 96H19Q7 96 7 84Z",
+  mandorla:"M8 58C8 38 23 4 30 4S52 38 52 58V84Q52 96 41 96H19Q8 96 8 84Z",
+  coffin:"M13 12H47Q50 12 51 16L54 56V84Q54 96 42 96H18Q6 96 6 84V56L9 16Q10 12 13 12Z"
+};
+var COL=[["Ciliegia","#d3204a"],["Nudo","#e0b4a2"],["Lilla","#a68be0"],["Menta","#79cfb6"],["Pesca","#f4a57f"],["Notte","#3a2a66"]];
+var uid=0;
+function nail(i,sh,col,paint){
+  var id="n"+(uid++),r=[-14,-7,0,7,14][i],y=[16,5,0,5,16][i],s=[.86,1,1.1,1.02,.9][i];
+  return '<svg class="nl'+(paint?' paint':'')+'" viewBox="0 0 60 100" aria-hidden="true" style="--i:'+i+';--r:'+r+'deg;--y:'+y+'px;--s:'+s+'"><defs><clipPath id="'+id+'"><path class="sp" d="'+SH[sh]+'"/></clipPath></defs><path class="sp bare" d="'+SH[sh]+'"/><g clip-path="url(#'+id+')"><rect class="pt" width="60" height="100" style="fill:'+col+'"/><rect class="mr" width="60" height="100" fill="url(#mir)"/><rect class="mt" width="60" height="100"/><path class="gl" d="M16 44V84"/></g><path class="sp ol" d="'+SH[sh]+'"/></svg>';
+}
+var hs="";[0,1,2,3,4].forEach(function(i){hs+=nail(i,"mandorla",COL[i][1],true)});$("#fan").innerHTML=hs;
+
+var S={sh:"ovale",c:0,f:"lucido"},SN={quadrata:"quadrata",ovale:"ovale",mandorla:"a mandorla",coffin:"coffin"},FN={lucido:"lucido",opaco:"opaco",specchio:"a specchio"},FM={lucido:"lucida",opaco:"opaca",specchio:"a specchio"};
+var st="";[0,1,2,3,4].forEach(function(i){st+=nail(i,S.sh,COL[S.c][1],false)});$("#stage").innerHTML=st;
+function mk(host,items,key){
+  items.forEach(function(it){
+    var b=d.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.setAttribute("data-k",it[0]);
+    if(key==="c"){b.className="sw";b.style.setProperty("--c",it[2]);b.setAttribute("aria-label",it[1])}else{b.className="chip";b.textContent=it[1]}
+    b.onclick=function(){setS(key,it[0])};host.appendChild(b)});
+}
+mk($("#shapes"),[["quadrata","Quadrata"],["ovale","Ovale"],["mandorla","Mandorla"],["coffin","Coffin"]],"sh");
+mk($("#cols"),COL.map(function(c,i){return[i,c[0],c[1]]}),"c");
+mk($("#fins"),[["lucido","Lucido"],["opaco","Opaco"],["specchio","Specchio"]],"f");
+function setS(k,v){
+  S[k]=v;
+  if(k==="sh")$$("#stage .sp").forEach(function(p){p.setAttribute("d",SH[v])});
+  if(k==="c")$$("#stage .pt").forEach(function(p){p.style.fill=COL[v][1]});
+  if(k==="f")$("#stage").className="stage fn-"+v;
+  paint();
+}
+function paint(){
+  [["#shapes","sh"],["#cols","c"],["#fins","f"]].forEach(function(g){$$(g[0]+" button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-k"))===String(S[g[1]]))})});
+  $("#pick").textContent="Il tuo set: "+SN[S.sh]+", "+COL[S.c][0]+", "+FN[S.f]+".";
+  $("#setgo").setAttribute("data-msg","Ciao, vorrei prenotare un set di unghie: forma "+SN[S.sh]+", colore "+COL[S.c][0]+", finitura "+FM[S.f]+". Quando avete posto?");
+}
+paint();
+
+/* aperto o chiuso, ora di Roma */
+var H={1:[9,30,19,30],2:[9,30,19,30],3:[9,30,19,30],4:[9,30,19,30],5:[9,30,19,30],6:[9,30,18,0]};
+var DS=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"],DF=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],MN=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+function tt(m){return Math.floor(m/60)+":"+p2(m%60)}
+function rome(){var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});return o}
+try{
+  var o=rome(),day=new Date(Date.UTC(+o.year,+o.month-1,+o.day,12)),h=H[day.getUTCDay()]||null,now=(+o.hour)*60+(+o.minute),s="";
+  function t2(a,b){return a+":"+p2(b)}
+  if(h&&now<h[0]*60+h[1])s="Oggi apriamo alle "+t2(h[0],h[1])+".";
+  else if(h&&now<h[2]*60+h[3])s="Aperto ora, chiudiamo alle "+t2(h[2],h[3])+".";
+  else{for(var i=1;i<=8;i++){var nd=new Date(day.getTime()+i*864e5),nh=H[nd.getUTCDay()];if(nh){s="Chiuso, riapriamo "+(i===1?"domani":DF[nd.getUTCDay()])+" alle "+t2(nh[0],nh[1])+".";break}}}
+  if(s)$("#status").textContent=s;
+  var r=$('[data-d="'+day.getUTCDay()+'"]');if(r)r.classList.add("today");
+}catch(e){}
+
+/* prenotazione di esempio: gli ultimi 60 minuti prima della chiusura non si prenotano */
+try{
+  var q=rome(),base=Date.UTC(+q.year,+q.month-1,+q.day,12),nowM=(+q.hour)*60+(+q.minute),days=[],sel={d:null,t:null,s:null};
+  for(var j=0;days.length<7&&j<14;j++){var dd=new Date(base+j*864e5),hh=H[dd.getUTCDay()];if(!hh)continue;if(j===0&&hh[2]*60+hh[3]-60<=nowM+30)continue;days.push({dt:dd,i:j})}
+  function busy(dt,m){var x=Math.sin(dt.getUTCDate()*97+m*13+dt.getUTCMonth()*31)*10000;return x-Math.floor(x)<.32}
+  function lab(dt){return DF[dt.getUTCDay()]+" "+dt.getUTCDate()+" "+MN[dt.getUTCMonth()]}
+  function upd(){
+    var ok=sel.d&&sel.t!=null&&sel.s,a=$("#bkgo");
+    if(ok){var l=lab(sel.d.dt);$("#sum").textContent=l.charAt(0).toUpperCase()+l.slice(1)+", ore "+tt(sel.t)+": "+sel.s+".";a.setAttribute("data-msg","Ciao, vorrei prenotare per "+sel.s+" "+l+" alle "+tt(sel.t)+". Va bene?");a.removeAttribute("aria-disabled")}
+    else{$("#sum").textContent="Scegli giorno, orario e trattamento.";a.setAttribute("aria-disabled","true");a.removeAttribute("data-msg")}
+  }
+  function slots(){
+    var S2=$("#slots"),h2=H[sel.d.dt.getUTCDay()],n=0;S2.innerHTML="";sel.t=null;
+    for(var m=h2[0]*60+h2[1];m<=h2[2]*60+h2[3]-60;m+=30){(function(m){
+      var b=d.createElement("button");b.type="button";b.textContent=tt(m);b.setAttribute("aria-pressed","false");
+      if(busy(sel.d.dt,m)||(sel.d.i===0&&m<=nowM+30))b.disabled=true;else n++;
+      b.onclick=function(){$$("#slots button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");sel.t=m;upd()};
+      S2.appendChild(b)})(m)}
+    if(!n)S2.insertAdjacentHTML("beforeend","<p class='note'>Nessun orario libero: prova un altro giorno.</p>");
+    upd();
+  }
+  days.forEach(function(x,k){
+    var b=d.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");
+    b.innerHTML="<small>"+DS[x.dt.getUTCDay()]+"</small><b>"+x.dt.getUTCDate()+"</b>";
+    b.onclick=function(){$$("#days button").forEach(function(y){y.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");sel.d=x;slots()};
+    $("#days").appendChild(b);if(!k)b.click()});
+  ["Semipermanente","Ricostruzione","Nail art","Pedicure"].forEach(function(s){
+    var b=d.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");
+    b.onclick=function(){$$("#svcs button").forEach(function(y){y.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");sel.s=s;upd()};
+    $("#svcs").appendChild(b)});
+}catch(e){}
+})();
+</script>
+</body>
+</html>
